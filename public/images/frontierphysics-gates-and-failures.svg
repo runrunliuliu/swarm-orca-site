@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" role="img" aria-labelledby="title desc">
+  <title id="title">FrontierPhysics 的评分门槛与失败模式</title>
+  <desc id="desc">上方依次为确定性验证、Blockers 硬门槛、Rubric 加权评分和专家审计四道关卡；下方是论文对 168 次 rollout 人工标注的四类主要失败模式占比。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#6e7772" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="560" fill="#f7f4ed"/>
+  <text x="54" y="58" fill="#20302b" font-family="Georgia, 'Songti SC', serif" font-size="28" font-weight="700">FrontierPhysics：四道评分门槛与主要失败模式</text>
+  <text x="54" y="86" fill="#6e7772" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="15">图中数字来自论文；失败模式为多标签标注，合计超过 100%</text>
+
+  <rect x="55" y="128" width="200" height="82" rx="6" fill="#eef2ec" stroke="#4f7569" stroke-width="2"/>
+  <text x="155" y="160" fill="#20302b" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="20" font-weight="700" text-anchor="middle">确定性验证</text>
+  <text x="155" y="188" fill="#6e7772" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="14" text-anchor="middle">数值产物对照隐藏参考</text>
+
+  <rect x="285" y="128" width="200" height="82" rx="6" fill="#eef2ec" stroke="#4f7569" stroke-width="2"/>
+  <text x="385" y="160" fill="#20302b" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="20" font-weight="700" text-anchor="middle">Blockers</text>
+  <text x="385" y="188" fill="#6e7772" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="14" text-anchor="middle">科学有效性硬门槛</text>
+
+  <rect x="515" y="128" width="200" height="82" rx="6" fill="#eef2ec" stroke="#4f7569" stroke-width="2"/>
+  <text x="615" y="160" fill="#20302b" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="20" font-weight="700" text-anchor="middle">Rubric 评分</text>
+  <text x="615" y="188" fill="#6e7772" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="14" text-anchor="middle">0/1/2 加权质量分</text>
+
+  <rect x="745" y="128" width="200" height="82" rx="6" fill="#eef2ec" stroke="#4f7569" stroke-width="2"/>
+  <text x="845" y="160" fill="#20302b" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="20" font-weight="700" text-anchor="middle">专家审计</text>
+  <text x="845" y="188" fill="#6e7772" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="14" text-anchor="middle">查误判与作弊</text>
+
+  <path d="M255 169 L285 169" fill="none" stroke="#6e7772" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M485 169 L515 169" fill="none" stroke="#6e7772" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M715 169 L745 169" fill="none" stroke="#6e7772" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <text x="55" y="270" fill="#20302b" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="17" font-weight="700">人工失败模式标注（168 次 rollout，多选）</text>
+
+  <text x="55" y="315" fill="#20302b" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="15">严谨推理不足</text>
+  <rect x="230" y="303" width="420" height="24" rx="4" fill="#c66a3d"/>
+  <text x="666" y="315" fill="#20302b" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="16" font-weight="700">48%</text>
+
+  <text x="55" y="371" fill="#20302b" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="15">专家直觉缺失</text>
+  <rect x="230" y="359" width="298" height="24" rx="4" fill="#c66a3d"/>
+  <text x="544" y="371" fill="#20302b" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="16" font-weight="700">34%</text>
+
+  <text x="55" y="427" fill="#20302b" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="15">文献综合失败</text>
+  <rect x="230" y="415" width="236" height="24" rx="4" fill="#c66a3d"/>
+  <text x="482" y="427" fill="#20302b" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="16" font-weight="700">27%</text>
+
+  <text x="55" y="483" fill="#20302b" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="15">指令遵循问题</text>
+  <rect x="230" y="471" width="228" height="24" rx="4" fill="#c66a3d"/>
+  <text x="474" y="483" fill="#20302b" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="16" font-weight="700">26%</text>
+
+  <text x="55" y="532" fill="#6e7772" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="14">本站根据论文正文与附录整理绘制，不是运行记录。</text>
+</svg>
