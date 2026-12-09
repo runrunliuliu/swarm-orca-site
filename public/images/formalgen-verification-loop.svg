@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" role="img" aria-labelledby="title desc">
+  <title id="title">FormalGen 的验证驱动流程</title>
+  <desc id="desc">语料、形式化、变异、仿真四个阶段顺序推进，源审查与 Lean 证明构成验证层，仿真与实验结果回流到语料和形式化阶段。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#6e7772" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="560" fill="#f7f4ed"/>
+  <text x="54" y="58" fill="#20302b" font-family="Georgia, 'Songti SC', serif" font-size="28" font-weight="700">FormalGen：验证驱动的机制组合</text>
+
+  <rect x="60" y="110" width="185" height="80" rx="6" fill="#eef2ec" stroke="#4f7569" stroke-width="2"/>
+  <text x="152" y="142" fill="#20302b" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="21" font-weight="700" text-anchor="middle">Corpus</text>
+  <text x="152" y="170" fill="#6e7772" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="14" text-anchor="middle">从论文语料选择机制</text>
+
+  <rect x="295" y="110" width="185" height="80" rx="6" fill="#eef2ec" stroke="#4f7569" stroke-width="2"/>
+  <text x="387" y="142" fill="#20302b" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="21" font-weight="700" text-anchor="middle">Compose</text>
+  <text x="387" y="170" fill="#6e7772" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="14" text-anchor="middle">写成带接口的态射</text>
+
+  <rect x="530" y="110" width="185" height="80" rx="6" fill="#eef2ec" stroke="#4f7569" stroke-width="2"/>
+  <text x="622" y="142" fill="#20302b" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="21" font-weight="700" text-anchor="middle">Discover</text>
+  <text x="622" y="170" fill="#6e7772" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="14" text-anchor="middle">遗传式变异与组合</text>
+
+  <rect x="765" y="110" width="175" height="80" rx="6" fill="#eef2ec" stroke="#4f7569" stroke-width="2"/>
+  <text x="852" y="142" fill="#20302b" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="21" font-weight="700" text-anchor="middle">Test</text>
+  <text x="852" y="170" fill="#6e7772" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="14" text-anchor="middle">有限元数值测试</text>
+
+  <path d="M245 150 L295 150" fill="none" stroke="#6e7772" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M480 150 L530 150" fill="none" stroke="#6e7772" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M715 150 L765 150" fill="none" stroke="#6e7772" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="305" y="270" width="390" height="90" rx="6" fill="#f3eadf" stroke="#c66a3d" stroke-width="2"/>
+  <text x="500" y="305" fill="#20302b" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="22" font-weight="700" text-anchor="middle">验证层</text>
+  <text x="500" y="335" fill="#6e7772" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="15" text-anchor="middle">源审查 + Lean 证明：定义域、量纲、路径等价、响应声明</text>
+
+  <path d="M387 190 C387 230 420 250 440 270" fill="none" stroke="#6e7772" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M622 190 C622 230 590 250 570 270" fill="none" stroke="#6e7772" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M500 360 C500 410 500 420 500 430" fill="none" stroke="#6e7772" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <text x="500" y="452" fill="#20302b" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="16" font-weight="700" text-anchor="middle">通过验证的候选设计</text>
+  <text x="500" y="480" fill="#6e7772" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="14" text-anchor="middle">进入有限元测试；结果可回流到语料或形式化阶段</text>
+
+  <path d="M852 190 C852 470 200 470 152 190" fill="none" stroke="#6e7772" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+  <text x="500" y="526" fill="#6e7772" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="14" text-anchor="middle">虚线：仿真或实验证据回流，用于修订模型或作为后续运行的证据。</text>
+</svg>
