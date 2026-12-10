@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" role="img" aria-labelledby="title desc">
+  <title id="title">符号世界模型 SWM 的三个组成部分与学习循环</title>
+  <desc id="desc">上方是环境地图、业务知识、程序化技能三个组成部分；下方是每个动作检验并更新 SWM、SWM 又反过来支撑感知与行动的学习循环。图中概念来自 NeoCognition 原文。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#6e7772" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="560" fill="#f7f4ed"/>
+  <text x="54" y="56" fill="#20302b" font-family="Georgia, 'Songti SC', serif" font-size="28" font-weight="700">符号世界模型（SWM）：三个组成部分</text>
+  <text x="54" y="86" fill="#6e7772" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="15">存在于权重之外、可被 agent 读写与演化的结构化表示</text>
+
+  <rect x="55" y="118" width="280" height="126" rx="6" fill="#eef2ec" stroke="#4f7569" stroke-width="2"/>
+  <text x="195" y="154" fill="#20302b" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="20" font-weight="700" text-anchor="middle">环境地图 · Map</text>
+  <text x="195" y="185" fill="#6e7772" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="14" text-anchor="middle">每个按钮的用途、操作响应、空间布局</text>
+  <text x="195" y="216" fill="#4f7569" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="14" text-anchor="middle">对应：认知地图</text>
+
+  <rect x="360" y="118" width="280" height="126" rx="6" fill="#eef2ec" stroke="#4f7569" stroke-width="2"/>
+  <text x="500" y="154" fill="#20302b" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="20" font-weight="700" text-anchor="middle">业务知识 · Knowledge</text>
+  <text x="500" y="185" fill="#6e7772" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="14" text-anchor="middle">政策、惯例、供应商、评判标准</text>
+  <text x="500" y="216" fill="#4f7569" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="14" text-anchor="middle">对应：情境化专业知识</text>
+
+  <rect x="665" y="118" width="280" height="126" rx="6" fill="#eef2ec" stroke="#4f7569" stroke-width="2"/>
+  <text x="805" y="154" fill="#20302b" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="20" font-weight="700" text-anchor="middle">程序化技能 · Skills</text>
+  <text x="805" y="185" fill="#6e7772" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="14" text-anchor="middle">DSL 可执行程序：流程、异常、前后置条件</text>
+  <text x="805" y="216" fill="#4f7569" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="14" text-anchor="middle">对应：程序性记忆</text>
+
+  <text x="55" y="292" fill="#20302b" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="17" font-weight="700">学习循环：边干活边建模型</text>
+
+  <rect x="55" y="316" width="190" height="70" rx="6" fill="#fdfaf3" stroke="#b8b8a8" stroke-width="1.5"/>
+  <text x="150" y="345" fill="#20302b" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="18" font-weight="700" text-anchor="middle">感知与规划</text>
+  <text x="150" y="370" fill="#6e7772" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="13" text-anchor="middle">读取地图与知识</text>
+
+  <rect x="290" y="316" width="190" height="70" rx="6" fill="#fdfaf3" stroke="#b8b8a8" stroke-width="1.5"/>
+  <text x="385" y="345" fill="#20302b" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="18" font-weight="700" text-anchor="middle">提出假设</text>
+  <text x="385" y="370" fill="#6e7772" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="13" text-anchor="middle">调用技能，尝试行动</text>
+
+  <rect x="525" y="316" width="190" height="70" rx="6" fill="#fdfaf3" stroke="#b8b8a8" stroke-width="1.5"/>
+  <text x="620" y="345" fill="#20302b" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="18" font-weight="700" text-anchor="middle">检验与反馈</text>
+  <text x="620" y="370" fill="#6e7772" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="13" text-anchor="middle">每个动作都是一次检验</text>
+
+  <rect x="760" y="316" width="185" height="70" rx="6" fill="#fdfaf3" stroke="#b8b8a8" stroke-width="1.5"/>
+  <text x="852" y="345" fill="#20302b" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="18" font-weight="700" text-anchor="middle">写回 SWM</text>
+  <text x="852" y="370" fill="#6e7772" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="13" text-anchor="middle">立即生效，压缩经验</text>
+
+  <path d="M245 351 L290 351" fill="none" stroke="#6e7772" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M480 351 L525 351" fill="none" stroke="#6e7772" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M715 351 L760 351" fill="none" stroke="#6e7772" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M852 386 L852 414 L150 414 L150 386" fill="none" stroke="#6e7772" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="55" y="446" width="890" height="72" rx="6" fill="#eef2ec" stroke="#4f7569" stroke-width="1.5"/>
+  <text x="75" y="475" fill="#c66a3d" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="16" font-weight="700">扩张式学习（Markdown 笔记）</text>
+  <text x="75" y="501" fill="#6e7772" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="14">文件越积越多，agent 不会随学习变得更高效</text>
+  <text x="530" y="475" fill="#4f7569" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="16" font-weight="700">压缩式学习（SWM）</text>
+  <text x="530" y="501" fill="#6e7772" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="14">经验凝成地图/知识/程序，学习成本递减</text>
+
+  <text x="55" y="544" fill="#6e7772" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="13">本站根据 NeoCognition 原文整理绘制，不是运行记录；文中数字来自原文。</text>
+</svg>
