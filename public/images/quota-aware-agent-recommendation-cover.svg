@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" role="img" aria-labelledby="title desc">
+  <title id="title">额度感知的 Agent 推荐：从池状态到三个使用入口</title>
+  <desc id="desc">左侧是实时额度、本地预算与冷却在飞三类输入，中间是候选排序器，右侧是命令行、新建工作区选择器与额度路由页三个入口。</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#6e7772" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="560" fill="#f7f4ed"/>
+  <text x="54" y="58" fill="#20302b" font-family="Georgia, 'Songti SC', serif" font-size="28" font-weight="700">额度感知的 Agent 推荐</text>
+  <text x="54" y="86" fill="#6e7772" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="15">可解释、可拒绝的建议式路由 · Swarm-Orca · 2026-12-11</text>
+
+  <text x="54" y="130" fill="#2f5d50" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="16" font-weight="700">输入：额度池状态</text>
+  <rect x="54" y="146" width="222" height="58" rx="6" fill="#eef2ec" stroke="#4f7569" stroke-width="1.6"/>
+  <text x="165" y="172" fill="#20302b" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="16" font-weight="700" text-anchor="middle">实时用量窗口</text>
+  <text x="165" y="192" fill="#6e7772" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="13" text-anchor="middle">已用比例 · 重置时间</text>
+  <rect x="54" y="216" width="222" height="58" rx="6" fill="#eef2ec" stroke="#4f7569" stroke-width="1.6"/>
+  <text x="165" y="242" fill="#20302b" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="16" font-weight="700" text-anchor="middle">本地软预算</text>
+  <text x="165" y="262" fill="#6e7772" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="13" text-anchor="middle">token · 费用上限</text>
+  <rect x="54" y="286" width="222" height="58" rx="6" fill="#eef2ec" stroke="#4f7569" stroke-width="1.6"/>
+  <text x="165" y="312" fill="#20302b" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="16" font-weight="700" text-anchor="middle">运行时约束</text>
+  <text x="165" y="332" fill="#6e7772" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="13" text-anchor="middle">冷却 · 在飞 · 近端错误</text>
+
+  <path d="M282 246 L352 246" fill="none" stroke="#6e7772" stroke-width="2" marker-end="url(#ar)"/>
+
+  <rect x="360" y="150" width="258" height="200" rx="8" fill="#ffffff" stroke="#2f5d50" stroke-width="2"/>
+  <text x="489" y="186" fill="#2f5d50" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="18" font-weight="700" text-anchor="middle">候选排序器</text>
+  <line x1="386" y1="202" x2="592" y2="202" stroke="#c9cbc2" stroke-width="1"/>
+  <text x="386" y="228" fill="#20302b" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="14">成本档位 + 额度余量</text>
+  <text x="386" y="254" fill="#20302b" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="14">观测越模糊，扣分越重</text>
+  <text x="386" y="280" fill="#20302b" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="14">不可用候选直接跳过</text>
+  <rect x="386" y="298" width="206" height="34" rx="5" fill="#f3eadf" stroke="#c66a3d" stroke-width="1.3"/>
+  <text x="489" y="320" fill="#b0552f" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="14" font-weight="700" text-anchor="middle">Top pick + 推荐理由</text>
+
+  <path d="M624 246 L694 246" fill="none" stroke="#6e7772" stroke-width="2" marker-end="url(#ar)"/>
+
+  <text x="706" y="130" fill="#2f5d50" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="16" font-weight="700">输出：三个入口</text>
+  <rect x="706" y="146" width="240" height="58" rx="6" fill="#eef2ec" stroke="#4f7569" stroke-width="1.6"/>
+  <text x="826" y="172" fill="#20302b" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="15" font-weight="700" text-anchor="middle">orca agent recommend</text>
+  <text x="826" y="192" fill="#6e7772" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="13" text-anchor="middle">只读排名与跳过原因</text>
+  <rect x="706" y="216" width="240" height="58" rx="6" fill="#eef2ec" stroke="#4f7569" stroke-width="1.6"/>
+  <text x="826" y="242" fill="#20302b" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="15" font-weight="700" text-anchor="middle">新建工作区选择器</text>
+  <text x="826" y="262" fill="#6e7772" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="13" text-anchor="middle">点击才带入模型覆盖</text>
+  <rect x="706" y="286" width="240" height="58" rx="6" fill="#eef2ec" stroke="#4f7569" stroke-width="1.6"/>
+  <text x="826" y="312" fill="#20302b" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="15" font-weight="700" text-anchor="middle">Quota Routing 页</text>
+  <text x="826" y="332" fill="#6e7772" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="13" text-anchor="middle">池快照与手动冷却</text>
+
+  <line x1="54" y1="392" x2="946" y2="392" stroke="#c9cbc2" stroke-width="1"/>
+  <text x="54" y="424" fill="#2f5d50" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="15" font-weight="700">边界</text>
+  <text x="114" y="424" fill="#4a524d" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="15">advisory：不自动派单，不覆盖手动选择，不改写持久化的默认模型。</text>
+  <text x="54" y="458" fill="#6e7772" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="13">注：图中模块关系来自源码整理；数值权重与行为以 2026-12-11 的 main 分支实现为准。</text>
+  <text x="54" y="512" fill="#6e7772" font-family="Georgia, 'Songti SC', serif" font-size="13">swarm-orca · quota-aware agent recommendation</text>
+</svg>

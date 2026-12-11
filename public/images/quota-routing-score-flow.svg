@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" role="img" aria-label="候选经过资格过滤、成本档位、额度余量与观测不确定性四层后排序的流程图">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#6e7772" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <text x="30" y="40" font-family="Georgia, 'Songti SC', serif" font-size="17" fill="#2f5d50" font-weight="700">候选是怎么排出来的</text>
+
+  <rect x="30" y="66" width="470" height="56" rx="6" fill="#ffffff" stroke="#2f5d50" stroke-width="1.5"/>
+  <text x="48" y="90" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="15" fill="#1e2321" font-weight="700">1 · 资格过滤</text>
+  <text x="48" y="110" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="13" fill="#737a74">启用状态 · 任务档位 · 所需能力 · 池冷却 · 并发上限</text>
+  <text x="716" y="100" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="13" fill="#b0552f" text-anchor="middle">不满足则跳过</text>
+  <path d="M265 126 L265 156" fill="none" stroke="#6e7772" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <rect x="30" y="162" width="470" height="56" rx="6" fill="#ffffff" stroke="#2f5d50" stroke-width="1.5"/>
+  <text x="48" y="186" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="15" fill="#1e2321" font-weight="700">2 · 成本档位加分</text>
+  <text x="48" y="206" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="13" fill="#737a74">free 30 · subscription 20 · credits 0（低谷时段最多再补 15）</text>
+  <text x="716" y="196" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="13" fill="#4a524d" text-anchor="middle">付费余额不当作过期余量</text>
+  <path d="M265 222 L265 252" fill="none" stroke="#6e7772" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <rect x="30" y="258" width="470" height="56" rx="6" fill="#ffffff" stroke="#2f5d50" stroke-width="1.5"/>
+  <text x="48" y="282" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="15" fill="#1e2321" font-weight="700">3 · 额度余量加分</text>
+  <text x="48" y="302" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="13" fill="#737a74">window 最高 35 · credits 本地预算最高 15 · rate_limit_only 25</text>
+  <text x="716" y="292" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="13" fill="#4a524d" text-anchor="middle">已用比例越高，加分越少</text>
+  <path d="M265 318 L265 348" fill="none" stroke="#6e7772" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <rect x="30" y="354" width="470" height="56" rx="6" fill="#ffffff" stroke="#2f5d50" stroke-width="1.5"/>
+  <text x="48" y="378" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="15" fill="#1e2321" font-weight="700">4 · 观测不确定性扣分</text>
+  <text x="48" y="398" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="13" fill="#737a74">实时 0 · 陈旧 4 · 本地预算 3 · 仅冷却 6 · 未知 12</text>
+  <path d="M506 382 L556 382" fill="none" stroke="#6e7772" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="562" y="352" width="188" height="58" rx="6" fill="#f3eadf" stroke="#c66a3d" stroke-width="1.5"/>
+  <text x="656" y="376" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="15" fill="#b0552f" font-weight="700" text-anchor="middle">排序 → Top pick</text>
+  <text x="656" y="396" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="12" fill="#737a74" text-anchor="middle">附摘要与 decision id</text>
+
+  <text x="30" y="420" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="12" fill="#737a74">注：本站按源码整理，权重为工程设定，不代表效果评测结果。</text>
+</svg>

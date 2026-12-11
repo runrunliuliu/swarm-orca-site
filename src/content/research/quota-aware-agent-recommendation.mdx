@@ -1,0 +1,116 @@
+---
+title: "Orca 新增 Agent 推荐：在额度、成本与冷却之间给出可解释的建议"
+description: "功能发布稿：Orca 现在会读取各额度池的实时状态与本地预算，为任务推荐一个 agent 与模型配置。本文说明推荐从哪里来、怎样使用，以及它明确不做什么。"
+date: 2026-12-11
+category: "研究导读"
+author: "Swarm-Orca"
+image: "images/quota-aware-agent-recommendation-cover.svg"
+imageAlt: "额度池状态进入排序器，产出推荐候选后分别流向命令行、新建工作区选择器与额度路由页面的示意图"
+caption: "本站绘制的功能示意图，展示额度状态、候选排序与三个使用入口之间的关系。"
+sample: false
+minutes: 9
+---
+
+import { url as siteUrl } from '../../lib/site';
+
+很多人切换 Agent 的方式，到今天还是靠印象：这个订阅额度这个月还剩多少？那个免费池是不是刚触发过限流？手上这个任务该用便宜快模型，还是留给重型模型？
+
+这些问题并不神秘，但答案分散在各处的用量页面、限流提示和配置文件里。人每次都要重新拼一遍，而且拼完也不一定选得对。
+
+12 月 11 日，Orca 合入了一组相关改动：它现在可以把这些信号汇总成一条**可解释的建议**——推荐哪个 agent、用哪套模型配置，以及为什么。这里先说清楚边界：这是**建议式路由（advisory routing）**，不会背着用户自动改派任务。
+
+## 一、这次新增的，到底是什么
+
+一句话概括：**给每个候选 agent/profile 配一个额度池，定期收集池子的状态，按分数排序，然后把第一名暴露给用户。**
+
+推荐结果有三个入口：
+
+| 入口 | 看到什么 | 是否改变运行状态 |
+| --- | --- | --- |
+| `orca agent recommend [--task-tier light|standard|heavy] [--json]` | 命令行打印 Top pick、池状态、候选排名与淘汰原因 | 否，纯只读 |
+| New Workspace 的 agent 选择器 | 顶部推荐横幅，以及 agent 条目上的 `Recommended` 徽标 | 仅在用户主动点击时带入一次模型覆盖 |
+| 侧边栏 Quota Routing 页 | 配置路径、池快照、在飞数量、冷却状态，以及手动冷却开关 | 用户显式操作时才改冷却状态 |
+
+<figure class="source-figure diagram-figure">
+  <div class="diagram-scroll"><img src={siteUrl('images/quota-aware-agent-recommendation-cover.svg')} width="1000" height="560" loading="lazy" alt="额度池状态经排序器生成候选排名，再流向命令行、新建工作区选择器和额度路由页面" /></div>
+  <figcaption><strong>图一：推荐链路。</strong> 池状态是输入，候选排名是输出；命令行只读，界面侧由用户决定是否采纳。</figcaption>
+</figure>
+
+命令行输出刻意保留了“为什么”：候选行会打印 `agent/profile`、所属 `poolId`、分数和摘要；被跳过的候选会列出 `skip reasons`，例如池冷却或并发已满。排第一的候选也会显示成一个 `decisionId`，便于对照同一轮判断。
+
+## 二、配置从哪来：先有额度池，再有候选
+
+推荐不是开箱就强制生效的。它依赖用户数据目录下的 `agent-quota-routing.json`；未加载配置时，侧边栏不会出现对应页面，CLI 也只会得到空排名。这样做的原因很实际：额度池绑定的是**你自己的订阅与预算**，项目无法替用户猜。
+
+仓库里提供了两个起点：
+
+- `orca/src/main/quota-routing/default-routing-config.example.json`：一份结构完整的示例，包含 `window`、`rate_limit_only`、`credits` 三类池，以及 Codex、Antigravity、Devin、CodeBuddy、Pi 等候选。
+- `orca/config/scripts/init-agent-quota-routing.mjs`：扫描本机已配置的 agent 模型，生成 `agent-quota-routing.json`。支持 `--dry-run` 先看结果、`--force` 覆盖已有文件、`--out` 指定路径。脚本只读模型 id 与 provider 键，不写回各 agent 自己的配置。
+
+一个候选由这几项关键字段描述：`agent`、`profile`、`poolId`、`enabled`、`allowedTaskTiers`、`taskAffinity` 与 `capabilities`。也就是说，推荐不是“谁的名字排在前面”，而是“这个任务档位、这些能力要求下，哪套配置现在更值得用”。
+
+<figure class="source-figure diagram-figure">
+  <div class="diagram-scroll"><img src={siteUrl('images/quota-routing-score-flow.svg')} width="900" height="430" loading="lazy" alt="候选依次经过资格过滤、成本档位打分、额度余量打分与观测不确定性扣分后排序的流程图" /></div>
+  <figcaption><strong>图二：排序的四层。</strong> 先过滤不可用的候选，再按成本与余量加分、按观测不确定性扣分；图中数值来自当前实现，属于工程权重而非经验结论。</figcaption>
+</figure>
+
+## 三、分数怎么算：可解释，但不神秘
+
+排序逻辑集中在 `orca/src/shared/agent-quota-ranker.ts`。拆开看是几笔很朴素的账：
+
+| 维度 | 当前实现中的处理 |
+| --- | --- |
+| 成本档位 | `free` 30 分，`subscription` 20 分，`credits` 0 分；`credits` 池在低谷时段最多再补 15 分 |
+| 额度余量 | `window` 池按实时窗口已用比例计算，最高 35 分；`credits` 池按本地预算余量计算，最高 15 分；`rate_limit_only` 池给固定的 25 分 |
+| 观测不确定性 | 实时额度且不陈旧：0；陈旧：4；本地预算：3；仅有冷却信息：6；完全未知：12 |
+| 运行时约束 | 冷却、并发已满、未启用、任务档位不允许、缺少所需能力，都会让候选被跳过而不是低分上榜 |
+
+这里有两个刻意的保守选择。第一，按 token 付费的钱包余额不被当成“不用就过期”的余量，基础分被压在订阅窗口之下。第二，观测来源越模糊，扣分越重；一个谁也不知道还剩多少的池子，不会因为配置里写了名字就被优先推荐。
+
+分数只是排序手段。真正决定可用性的，是冷却时间、在飞任务数与近端错误这些运行时事实。Quota Routing 页把它们摊开显示，也允许手动设置或清除冷却——这让“为什么没选它”可以被核对，而不是黑箱。
+
+## 四、点击推荐之后：一次覆盖，不写回默认
+
+上一版有一个容易被忽略的 bug（issue #255）：在 New Workspace 里点顶部“Recommended”，只选中了 agent，推荐候选携带的模型/profile 被丢掉，启动仍回落到持久化的默认模型。刚才合入的 #258 修掉了这条链路。
+
+现在的行为是：
+
+1. 推荐候选的 model/profile 经 composer 传到 quick-launch plan，作为**一次性覆盖**参与本次启动；
+2. 它不改写 `nativeChatSessionOptions`，所以不会悄悄改掉你下次手动新建工作区的默认值；
+3. 任何一次手动重选 agent 或模型，都会清掉这次覆盖；
+4. Codex 的具名 TOML profile 存的是 profile 别名而非 model id，候选新增了可选 `modelId`（取 `prof.model`，否则取 Codex 默认模型）；没有 `modelId` 的别名解析成 `default`，不会发出 `-m <别名>` 这种错误参数。
+
+对用户的实际意义很直接：推荐是“这次按它来”，不是“以后都按它来”。采纳成本很低，反悔成本也很低。
+
+## 五、边界：它现在不是自动调度器
+
+这套能力值得说清楚三处限制，免得被过度解读。
+
+**它是建议，不是执行。** `orca agent recommend` 的 CLI 说明明确写着 read-only advisory ranking：不会启动 agent，也不会覆盖手动选择。界面里的推荐也只有被点击时才生效。
+
+**它不能凭空知道额度。** 不同池的观测质量不同：有的来自实时用量查询（例如通过 `agy usage --json` 获取 Antigravity 用量），有的来自本地预算或 passively 捕获的 Devin 用量横幅，有的只有冷却信息。观测陈旧或未配置时，排序器会扣分，而不是假装确定。
+
+**示例配置不是最佳实践结论。** `default-routing-config.example.json` 展示的是结构能力；任务亲和度分值、月度预算上限、错峰时段都是示例值。真实收益取决于你的订阅、模型和任务分布。本文也不给出“节省了多少”的量化结论——目前公开仓库提供的证据是功能实现与测试，不是效果评测。
+
+## 六、这几天合并了什么
+
+| PR | 作用 |
+| --- | --- |
+| [#253](https://github.com/runrunliuliu/swarm-orca/pull/253) | 主干功能：Candidate + QuotaPool 的多 agent 额度感知建议路由，含 CLI、服务、聚合器与配置生成器 |
+| [#254](https://github.com/runrunliuliu/swarm-orca/pull/254) / [#256](https://github.com/runrunliuliu/swarm-orca/pull/256) | 把建议视图从 Settings 搬出来成为独立的 Quota Routing 页，并补充 Reload 按钮测试 |
+| [#258](https://github.com/runrunliuliu/swarm-orca/pull/258) | 修复推荐模型的 one-shot 覆盖链路，以及 Codex profile 别名的 modelId 解析 |
+
+放在一起看，这是一条很典型的功能落地路径：先把数据模型与排序做对，再把状态暴露给人看，最后修掉“看到了但点了不生效”的最后一公里。
+
+## 收个尾
+
+多 Agent 系统里，“选谁来做”经常是一个被低估的决策。它既不是纯技术问题，也不是纯偏好问题——额度、成本、冷却和任务类型都在里面。
+
+Orca 这次给出的不是自动调度器，而是一套把分散信号变成可读建议的管道：看得见候选，看得见分数来源，看得见被跳过的原因，采纳与拒绝都由用户决定。对同类工具来说，这个边界可能比算法本身更值得参考。想继续看消息层的设计，可以读本站的<a href={siteUrl('research/multi-agent-mailbox-and-actor-mailbox/')}>多 Agent 的信箱，和 Actor 的信箱是什么关系？</a>
+
+## 参考与说明
+
+- 上游仓库：[runrunliuliu/swarm-orca](https://github.com/runrunliuliu/swarm-orca)；相关功能 issue：[#247](https://github.com/runrunliuliu/swarm-orca/issues/247)、[#255](https://github.com/runrunliuliu/swarm-orca/issues/255)。
+- 实现文件：`orca/src/shared/agent-quota-ranker.ts`、`orca/src/main/quota-routing/`、`orca/src/cli/specs/agent-quota.ts`、`orca/src/renderer/src/components/agent/AgentCombobox.tsx`。以上路径位于上游仓库，本文写作日期为 2026-12-11，以当时 main 分支实现为准。
+- 文中权重与字段说明来自上述源码，不是本站实验测得的结论；文中没有引用外部机构的研究结果。
+- 插图为本站原创示意，不代表任何商业产品的官方界面。
