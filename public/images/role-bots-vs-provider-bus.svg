@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" role="img" aria-labelledby="title desc">
+  <title id="title">从角色扮演到 Provider 路由与对端通信</title>
+  <desc id="desc">对比传统角色 Bot 的拟人化传话内耗，与面向 Provider 特性路由加确定性通信总线的现代架构。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#6e7772" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#2b5c8f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1000" height="560" fill="#f8f6f0"/>
+
+  <!-- Title -->
+  <text x="50" y="52" fill="#1c2826" font-family="-apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="26" font-weight="700">架构分歧：机械角色映射 vs. Provider 路由与底层对端通信</text>
+  <text x="50" y="82" fill="#5c6662" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="15">抛弃虚拟公司科层制的传话内耗，回归面向模型物理特性的异构互联体系</text>
+
+  <!-- Left Card: Traditional Role Bots -->
+  <rect x="50" y="115" width="420" height="400" rx="10" fill="#ffffff" stroke="#e0dcd3" stroke-width="1.5"/>
+  <rect x="50" y="115" width="420" height="44" rx="10" fill="#f2eae1"/>
+  <text x="75" y="143" fill="#8c4b28" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="18" font-weight="700">❌ 传统范式：机械映射的“角色 Bot”</text>
+
+  <!-- Role Bots Internal boxes -->
+  <g transform="translate(75, 180)">
+    <rect x="0" y="0" width="370" height="60" rx="6" fill="#fcfaf7" stroke="#e5ded2"/>
+    <text x="15" y="26" fill="#2d3748" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="15" font-weight="700">人为降智与上下文截肢</text>
+    <text x="15" y="48" fill="#718096" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="13">SOTA 模型被 System Prompt 强行阉割成单一口径</text>
+
+    <rect x="0" y="75" width="370" height="60" rx="6" fill="#fcfaf7" stroke="#e5ded2"/>
+    <text x="15" y="101" fill="#2d3748" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="15" font-weight="700">自然语言传话链与幻觉级联</text>
+    <text x="15" y="123" fill="#718096" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="13">PRD → 架构 → 编码 → QA，token 膨胀且信息严重衰减</text>
+
+    <rect x="0" y="150" width="370" height="60" rx="6" fill="#fcfaf7" stroke="#e5ded2"/>
+    <text x="15" y="176" fill="#2d3748" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="15" font-weight="700">虚假的“QA”与无约束验收</text>
+    <text x="15" y="198" fill="#718096" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="13">Reviewer Bot 凭感觉说“通过”，缺乏实际环境测试证据</text>
+
+    <rect x="0" y="225" width="370" height="80" rx="6" fill="#fbf0eb" stroke="#eed4c7"/>
+    <text x="15" y="252" fill="#9c4221" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="14" font-weight="700">本质瓶颈：</text>
+    <text x="15" y="274" fill="#8c3a1c" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="13">用软件工程组织的人事科层制，生搬硬套给无状态的 LLM</text>
+    <text x="15" y="294" fill="#8c3a1c" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="13">看似热闹群聊，实则无法稳定交付严肃代码仓库</text>
+  </g>
+
+  <!-- Right Card: swarm-orca Paradigm -->
+  <rect x="530" y="115" width="420" height="400" rx="10" fill="#ffffff" stroke="#c8d7e6" stroke-width="2"/>
+  <rect x="530" y="115" width="420" height="44" rx="10" fill="#e8f1f8"/>
+  <text x="555" y="143" fill="#1b4b72" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="18" font-weight="700">✔ swarm-orca：Provider 价值 + 对端通信总线</text>
+
+  <!-- Provider Paradigm Internal boxes -->
+  <g transform="translate(555, 180)">
+    <rect x="0" y="0" width="370" height="60" rx="6" fill="#f4f8fb" stroke="#ccddec"/>
+    <text x="15" y="26" fill="#1a365d" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="15" font-weight="700">Provider 特性与配额路由</text>
+    <text x="15" y="48" fill="#4a5568" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="13">Claude/Codex/Pi/CodeBuddy，按长短板与额度动态选型</text>
+
+    <rect x="0" y="75" width="370" height="60" rx="6" fill="#f4f8fb" stroke="#ccddec"/>
+    <text x="15" y="101" fill="#1a365d" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="15" font-weight="700">跨 Provider 强类型通信总线</text>
+    <text x="15" y="123" fill="#4a5568" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="13">持久化 Mailbox、代际防护、原子回执、非阻塞事件驱动</text>
+
+    <rect x="0" y="150" width="370" height="60" rx="6" fill="#f4f8fb" stroke="#ccddec"/>
+    <text x="15" y="176" fill="#1a365d" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="15" font-weight="700">环境回环与证据锚定</text>
+    <text x="15" y="198" fill="#4a5568" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="13">以 Git worktree + 确定性测试回归为真理，完成 ≠ 验收</text>
+
+    <rect x="0" y="225" width="370" height="80" rx="6" fill="#edf4f9" stroke="#bfd6ea"/>
+    <text x="15" y="252" fill="#1b4b72" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="14" font-weight="700">核心主张：</text>
+    <text x="15" y="274" fill="#205480" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="13">智能归 Provider，可信归契约，确定性归底座通信层</text>
+    <text x="15" y="294" fill="#205480" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="13">角色只保留权限身份（Start Grant），退役虚拟人设</text>
+  </g>
+
+  <!-- Connecting Bus Indicator at Bottom -->
+  <path d="M 470 315 L 530 315" fill="none" stroke="#2b5c8f" stroke-width="2.5" marker-end="url(#arrow-blue)"/>
+</svg>
